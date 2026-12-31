@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>牛马切切切</title>
-<meta name="description" content="写下你最讨厌的人，切成碎片。躲开开门红优化通知HR，连切金币袋拿生活费！">
+<title>牛马切切切·像素版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
@@ -492,7 +491,7 @@ h1.logo .deco.pink{color:#ff8fab} h1.logo .deco.mint{color:#6fe3bb}
   .points-pill{padding:5px 8px;font-size:13px}
 }
 </style>
-</head>
+<script src="runtime-config.js?v=20261231c"></script><script src="analytics.js?v=20261231c"></script></head>
 <body>
 <div id="stage">
   <div id="shakeWrap">
@@ -500,7 +499,7 @@ h1.logo .deco.pink{color:#ff8fab} h1.logo .deco.mint{color:#6fe3bb}
     <div id="flash"></div>
     <div id="hud">
       <div class="hud-top">
-        <div class="hud-box"><div class="lb">得分 SCORE</div><div id="scoreVal">0</div><div id="hrNextPenalty">下次误切HR <b>-100</b></div></div>
+        <div class="hud-box"><div class="lb">得分 SCORE</div><div id="scoreVal">0</div><div id="hrNextPenalty">下次误切HR <b>-200</b></div></div>
         <div class="hud-box" id="timerBox"><div class="lb">剩余时间</div><div id="timerVal">90</div></div>
         <button class="pbtn b-slate" id="pauseBtn" aria-label="暂停">❚❚</button>
       </div>
@@ -512,7 +511,7 @@ h1.logo .deco.pink{color:#ff8fab} h1.logo .deco.mint{color:#6fe3bb}
         </div>
         <div class="hud-box" id="livesBox" aria-label="剩余生命"><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span></div>
       </div>
-      <div id="hint">切<b>牛马</b>攒星星 · 躲开<span class="hr">优化单 HR</span> · 金币袋<b>连切切爆</b></div>
+      <div id="hint">切<b>牛马</b>攒星星 · <span class="hr">HR四面偷袭别切它</span> · 漏切<b>-50分</b></div>
     </div>
     <div id="countdown">3</div>
   </div>
@@ -533,12 +532,12 @@ h1.logo .deco.pink{color:#ff8fab} h1.logo .deco.mint{color:#6fe3bb}
         <p class="subtitle">写下烦心代号，<b>切成小星星</b>出出气</p>
       </div>
 
-      <div class="hr-warn" role="note" aria-label="警告：贴着开门红红符的优化通知单、盖绩效 C 章的是 HR，误切扣分依次翻倍，第一次扣 100 分，第二次扣 200 分，第三次扣 400 分，分数可扣成负数">
+      <div class="hr-warn" role="note" aria-label="警告：贴着开门红红符的优化通知单、盖绩效 C 章的是 HR，误切扣分依次翻倍，第一次扣 200 分，第二次扣 400 分，第三次扣 800 分，第四次扣 1600 分，分数可扣成负数。HR 会从顶部掉落、从左右侧面飞入、贴着普通角色重叠跳出，高难度还会缩小并同时跳出两个">
         <canvas id="hrExample" width="132" height="154" aria-hidden="true"></canvas>
-        <div class="hr-warn-txt">认准它：<b>开门红符 + 优化通知单 = HR</b><br><span class="danger">误切扣分翻倍：100→200→400→800…</span><br>分数可扣成负数，看到这张符就绕开走～</div>
+        <div class="hr-warn-txt">认准它：<b>开门红符 + 优化通知单 = HR</b><br><span class="danger">误切扣分翻倍：200→400→800→1600…</span><br>还会上掉侧窜贴人重叠，高难度缩小双出！</div>
       </div>
 
-      <div class="rules-bar"><span class="gold">金币袋连切切爆，生活费到账！</span> <span class="heart">♥♥♥</span>漏切掉一颗心 · <span class="mint">看广告续命 1 次</span></div>
+      <div class="rules-bar"><span class="gold">金币袋连切切爆！</span> <span class="heart">♥♥♥</span>漏切 -1命 -50分 · <span class="mint">看广告续命+3条命</span></div>
 
       <div class="panel duration-panel">
         <h2><span class="pix-ico"></span>对局时长</h2>
@@ -599,6 +598,8 @@ h1.logo .deco.pink{color:#ff8fab} h1.logo .deco.mint{color:#6fe3bb}
         <div class="stat"><div class="v mint" id="statBagEarn">+0</div><div class="k">生活费到账</div></div>
         <div class="stat"><div class="v red" id="statHrHits">0</div><div class="k">误切 HR（次）</div></div>
         <div class="stat"><div class="v red" id="statHrPenalty">-0</div><div class="k">HR 扣分总计</div></div>
+        <div class="stat"><div class="v red" id="statMiss">0</div><div class="k">漏切（次）</div></div>
+        <div class="stat"><div class="v red" id="statMissPenalty">-0</div><div class="k">漏切扣分总计</div></div>
       </div>
       <div class="result-btns">
         <button class="pbtn b-coral" id="againBtn">再来一局</button>
@@ -645,9 +646,9 @@ h1.logo .deco.pink{color:#ff8fab} h1.logo .deco.mint{color:#6fe3bb}
     <div class="modal-card">
       <div class="revive-hearts"><span class="heart lost">♥</span><span class="heart lost">♥</span><span class="heart lost">♥</span></div>
       <h3>先歇一小会儿</h3>
-      <p>三颗心用完啦。看一段广告续命再战，<br>分数和剩余时间都保留，每局限续 1 次。</p>
+      <p>三颗心用完啦。看一段广告一次加三条命，满血再战，<br>分数和剩余时间都保留，每局限续 1 次。</p>
       <div class="modal-btns">
-        <button class="pbtn b-yellow" id="reviveAdBtn">▶ 看广告续命（+1 命）</button>
+        <button class="pbtn b-yellow" id="reviveAdBtn">▶ 看广告续命+3条命</button>
         <button class="pbtn b-slate" id="reviveDeclineBtn">不了，结算</button>
       </div>
     </div>
@@ -658,7 +659,7 @@ h1.logo .deco.pink{color:#ff8fab} h1.logo .deco.mint{color:#6fe3bb}
     <div class="ad-frame">
       <span class="ad-tag">广告位预留 · AD</span>
       <h3>激励视频广告位</h3>
-      <p>这里将来播放真实广告（占位演示，未接广告网络）。<br>看完即可领取续命。</p>
+      <p>这里将来播放真实广告（占位演示，未接广告网络）。<br>看完即可领取 +3 条命，满血再战。</p>
       <div id="adCount">5</div>
       <div id="adBarBg"><div id="adBar"></div></div>
       <button class="pbtn b-mint" id="adClaimBtn" disabled>广告播放中…</button>
@@ -668,18 +669,16 @@ h1.logo .deco.pink{color:#ff8fab} h1.logo .deco.mint{color:#6fe3bb}
   <div id="toast"></div>
 </div>
 
-<script src="runtime-config.js?v=20261231"></script>
-<script src="analytics.js?v=20261231"></script>
 <script>
 "use strict";
 /* ================= data ================= */
 var DIFFS=[
- {name:"实习生",count:1,speed:.82,desc:"先拿他<b>练练手</b>，热热身"},
- {name:"正式员工",count:2,speed:.95,desc:"两个人一起上，<b>手速跟上</b>"},
- {name:"业务主管",count:3,speed:1.05,desc:"三线作战，<b>别切到 HR</b>"},
- {name:"部门经理",count:4,speed:1.15,desc:"满屏牛马，<b>连刀刷起来</b>"},
- {name:"老板",count:5,speed:1.28,desc:"老板亲自督战，<b>刀光如雨</b>"},
- {name:"客户们",count:6,speed:1.42,desc:"客户全员到场，<b>星星满天飞</b>"}
+ {name:"实习生",count:1,speed:.82,desc:"先拿他<b>练练手</b>，HR 慢慢单出"},
+ {name:"正式员工",count:2,speed:.95,desc:"两个人一起上，HR 会<b>侧面窜出</b>"},
+ {name:"业务主管",count:3,speed:1.05,desc:"三线作战，HR 可能<b>双出贴人</b>"},
+ {name:"部门经理",count:4,speed:1.15,desc:"满屏牛马，HR 从<b>天上掉下来</b>"},
+ {name:"老板",count:5,speed:1.28,desc:"老板督战，HR <b>又小又快还双出</b>"},
+ {name:"客户们",count:6,speed:1.42,desc:"客户全员到场，HR <b>四面偷袭</b>"}
 ];
 var WEAPONS=[
  {id:"knife",name:"小菜刀",price:0,desc:"打工人的老伙计，趁手又解压",width:0},
@@ -1042,51 +1041,169 @@ function drawDesk(edgeX,floorY,dir){
 
 /* ================= game entities ================= */
 var entities=[],halves=[],particles=[],floaters=[],slashes=[],trail=[];
-var hrBeams=[],hrWarnT=0,hrPending=null; /* HR 预警/入场光柱（纯视觉，不影响判定） */
+var hrBeams=[],hrWarnT=0,hrPendings=[]; /* HR 预警队列（可双出）/入场光柱，纯视觉不影响判定 */
 var lives=3,shownLives=3,revived=false,invincibleUntil=-1; /* 三条命 + 广告续命 */
 var bagCooldown=9,bagSpawned=0,bagBurstCount=0,bagEarned=0; /* 金币袋：每局 2-3 次 */
 var score=0,cuts=0,combo=0,maxCombo=0,comboTimer=0,comboBonusTotal=0;
 var hrHits=0,hrPenaltyTotal=0; /* HR 误切：本局累计次数与总扣分，续命不清零、新局重置 */
-function nextHrPenalty(){return 100*Math.pow(2,hrHits);} /* 第 n 次误切扣 100×2^(n-1)：100/200/400/800… */
+var missCount=0,missPenaltyTotal=0; /* 漏切：除掉 1 命外每次再扣 50 分 */
+var MISS_PENALTY=50;
+function nextHrPenalty(){return 200*Math.pow(2,hrHits);} /* 第 n 次误切扣 200×2^(n-1)：200/400/800/1600… */
 var timeLeft=0,spawnAcc=0,hrCooldown=0,pile=0,shakeMag=0,stunUntil=0,mgAcc=0;
 var pointerDown=false,lastPtr=null,hintShown=true,gameT=0;
 var COMBO_WINDOW=0.95;
 
 function entRadius(){return Math.max(30,Math.min(44,W*0.095));}
-function scheduleHR(){
-  /* 抛出前 0.45-0.6 秒预警：难度越高预警越久、标记越大越闪，数值难度不变 */
-  var dur=0.45+selDiff*0.03;
-  var bagEnt=null;entities.forEach(function(e){if(e.isBag)bagEnt=e;});
-  var hx=W*(0.28+Math.random()*0.44);
-  if(bagEnt){ /* HR 不与金币袋同车道重叠，风险收益分得清 */
-    for(var hi=0;hi<8&&Math.abs(hx-bagEnt.x)<W*0.30;hi++)hx=W*(0.22+Math.random()*0.56);
+/* ===== HR 出场难度分级 =====
+   出场方式三选一随机：底部抛起 / 顶部掉落 / 左右侧向飞入；
+   速度 1.05-1.6 倍随机（中高难度 1.2-1.6）、尺寸 0.65-1.0 倍随机缩小、
+   经常贴着普通角色重叠跳出、中高难度概率双出（大小/方向不一）。
+   低难度以单出慢速大个为主，高难度掉落/侧袭/双出/重叠概率显著提高。
+   开门红符+优化通知单形象与 200 翻倍扣分不变，缩小后仍可辨。 */
+var HR_PROFILES=[
+ {bottom:.78,top:.10,side:.12,speed:[1.05,1.25],scale:[.88,1.00],dbl:0,   overlap:.15},
+ {bottom:.62,top:.18,side:.20,speed:[1.15,1.38],scale:[.82,1.00],dbl:0,   overlap:.32},
+ {bottom:.48,top:.27,side:.25,speed:[1.22,1.48],scale:[.75,0.98],dbl:.18, overlap:.48},
+ {bottom:.38,top:.33,side:.29,speed:[1.30,1.55],scale:[.70,0.95],dbl:.32, overlap:.62},
+ {bottom:.28,top:.38,side:.34,speed:[1.36,1.60],scale:[.65,0.92],dbl:.45, overlap:.72},
+ {bottom:.22,top:.40,side:.38,speed:[1.40,1.60],scale:[.65,0.90],dbl:.55, overlap:.80}
+];
+function hrRand(a,b){return a+Math.random()*(b-a);}
+function pickHRMode(p,exclude){
+  for(var i=0;i<6;i++){
+    var roll=Math.random(),mode=roll<p.bottom?"bottom":(roll<p.bottom+p.top?"top":"side");
+    if(mode!==exclude)return mode;
   }
-  hrPending={x:hx,t:dur,dur:dur};
-  sfx.hrWarn();hrWarnT=dur;hrBeams.push({x:hrPending.x,t:0});
-  burst(hrPending.x,H-24,["#ff5040","#fff8ec","#b3121c"],18,true);
+  return exclude==="bottom"?"top":"bottom";
 }
-function spawnEntity(isHR,presetX){
+function makeHRPlan(excludeMode,sibling){
+  var p=HR_PROFILES[selDiff];
+  var mode=pickHRMode(p,excludeMode);
+  var scale=hrRand(p.scale[0],p.scale[1]);
+  if(sibling&&Math.abs(scale-sibling.scale)<0.12) /* 双出大小明显不一 */
+    scale=Math.max(0.65,Math.min(1,sibling.scale+(sibling.scale>0.82?-0.2:0.2)));
+  var overlap=Math.random()<p.overlap*(sibling?0.7:1);
+  var anchor=null;
+  if(overlap&&mode!=="bottom"){ /* 顶部/侧面优先贴住在场角色：掉到他头上/横穿他 */
+    var cands=entities.filter(function(e){
+      return !e.isHR&&!e.isBag&&!e.dead&&e.y>H*0.12&&e.y<H*0.80;
+    });
+    if(cands.length)anchor=cands[Math.floor(Math.random()*cands.length)];
+  }
+  var companion=overlap&&!anchor; /* 没现成角色就同波次带一个牛马一起跳，重叠出场 */
+  var bagEnt=null;entities.forEach(function(e){if(e.isBag)bagEnt=e;});
+  var plan={
+    mode:mode,dir:Math.random()<0.5?-1:1,scale:scale,
+    speedMul:hrRand(p.speed[0],p.speed[1]),
+    anchor:anchor,companion:companion,
+    driftAmp:hrRand(36,88)+selDiff*7,driftFreq:hrRand(3.2,6.4),driftPhase:Math.random()*6.28,
+    x:W*hrRand(0.26,0.74),y:H*hrRand(0.24,0.55)
+  };
+  if(sibling&&mode==="side"&&sibling.mode==="side")plan.dir=-sibling.dir; /* 双侧袭左右夹击 */
+  if(anchor){
+    if(mode==="side")plan.y=Math.max(H*0.16,Math.min(H*0.62,anchor.y));
+    else plan.x=anchor.x;
+  }
+  if(companion&&mode==="side")plan.y=H*hrRand(0.42,0.52); /* 与同波次牛马在中路相遇 */
+  if(bagEnt&&!anchor){ /* HR 不与金币袋重叠，风险收益分得清 */
+    if(mode!=="side"&&Math.abs(plan.x-bagEnt.x)<W*0.30)
+      plan.x=bagEnt.x<W/2?W*hrRand(0.62,0.78):W*hrRand(0.22,0.38);
+    if(mode==="side"&&Math.abs(plan.y-bagEnt.y)<H*0.20)
+      plan.y=bagEnt.y<H*0.42?H*hrRand(0.56,0.64):H*hrRand(0.20,0.28);
+  }
+  if(sibling&&mode!=="side"&&sibling.mode!=="side"&&Math.abs(plan.x-sibling.x)<W*0.30)
+    plan.x=sibling.x<W/2?W*hrRand(0.64,0.80):W*hrRand(0.20,0.36);
+  if(sibling&&mode==="side"&&sibling.mode==="side"&&Math.abs(plan.y-sibling.y)<H*0.16)
+    plan.y=Math.max(H*0.18,Math.min(H*0.62,sibling.y+(sibling.y<H*0.4?H*0.24:-H*0.24)));
+  /* 预警时长：顶部掉落最短、侧面次之、底部最长；难度越高越短 */
+  var dur=mode==="top"?0.40-selDiff*0.022:(mode==="side"?0.47-selDiff*0.026:0.56-selDiff*0.032);
+  plan.dur=dur;plan.t=dur+(sibling?hrRand(0.14,0.32):0); /* 双出第二个稍晚入场，方向/节奏错开 */
+  return plan;
+}
+function hrEntryPoint(plan){
+  if(plan.mode==="top")return{x:plan.x,y:24};
+  if(plan.mode==="side")return{x:plan.dir<0?22:W-22,y:plan.y};
+  return{x:plan.x,y:H-24};
+}
+function scheduleHR(){
+  var p=HR_PROFILES[selDiff];
+  var plans=[makeHRPlan(null,null)];
+  var isDouble=Math.random()<p.dbl;
+  if(isDouble)plans.push(makeHRPlan(plans[0].mode,plans[0]));
+  plans.forEach(function(plan){
+    hrPendings.push(plan);
+    var ep=hrEntryPoint(plan);
+    hrBeams.push({x:ep.x,y:ep.y,mode:plan.mode,dir:plan.dir,t:0});
+    burst(ep.x,ep.y,["#ff5040","#fff8ec","#b3121c"],18,true);
+    hrWarnT=Math.max(hrWarnT,plan.t);
+  });
+  sfx.hrWarn();
+  if(isDouble)setTimeout(function(){if(state==="playing")sfx.hrWarn();},190);
+  return isDouble;
+}
+function spawnEntity(presetX){
   var diff=DIFFS[selDiff],r=entRadius();
-  var x=presetX!==undefined?presetX:(isHR?W*(0.28+Math.random()*0.44):W*(0.16+Math.random()*0.68));
-  var peakY=isHR?H*(0.27+Math.random()*0.22):H*(0.20+Math.random()*0.28);
+  var x=presetX!==undefined?presetX:W*(0.16+Math.random()*0.68);
+  var peakY=H*(0.20+Math.random()*0.28);
   var g=H*1.55*diff.speed*diff.speed;
   var vy=-Math.sqrt(2*g*(H+70-peakY))*(0.97+Math.random()*0.06);
   var flight=2*Math.abs(vy)/g;
-  var targetX=isHR?W*(0.30+Math.random()*0.40):W*(0.2+Math.random()*0.6);
-  var member=isHR?{name:"HR",type:5}:roster[Math.floor(Math.random()*roster.length)];
+  var targetX=W*(0.2+Math.random()*0.6);
+  var member=roster[Math.floor(Math.random()*roster.length)];
   entities.push({
     x:x,y:H+70,vx:(targetX-x)/flight,vy:vy,g:g,r:r,
-    rot:isHR?0:(Math.random()-0.5)*0.35,vr:isHR?0:(Math.random()-0.5)*0.9,
-    name:member.name,type:member.type,isHR:!!isHR,dead:false,born:gameT
+    rot:(Math.random()-0.5)*0.35,vr:(Math.random()-0.5)*0.9,
+    name:member.name,type:member.type,isHR:false,dead:false,born:gameT
   });
-  if(isHR){/* 印章声已在预警阶段响过；正式抛出再给光柱+边缘红晕 */
-    hrWarnT=0.75;hrBeams.push({x:x,t:0});
-    burst(x,H-24,["#fff8ec","#ff5040","#b3121c"],18,true);
+}
+function spawnHR(plan){
+  var diff=DIFFS[selDiff],r=entRadius()*plan.scale,sm=plan.speedMul;
+  var gBase=H*1.55*diff.speed*diff.speed;
+  var anchor=(plan.anchor&&!plan.anchor.dead&&entities.indexOf(plan.anchor)>=0)?plan.anchor:null;
+  var x,y,vx,vy,g;
+  if(plan.mode==="bottom"){ /* 底部抛起：同峰高但快 sm 倍，横向弧线落点随机 */
+    x=anchor?anchor.x+hrRand(-26,26):plan.x;
+    x=Math.max(r*2.05,Math.min(W-r*2.05,x));
+    var peakY=H*hrRand(0.22,0.46);
+    g=gBase*sm*sm;
+    vy=-Math.sqrt(2*g*(H+70-peakY));
+    var flight=2*Math.abs(vy)/g;
+    var targetX=Math.max(W*0.14,Math.min(W*0.86,x+hrRand(-0.24,0.24)*W));
+    vx=(targetX-x)/flight;y=H+70;
+  }else if(plan.mode==="top"){ /* 顶部掉落：带初速砸下来，横向漂移 */
+    x=anchor?anchor.x+hrRand(-18,18):plan.x;
+    x=Math.max(r*2.05,Math.min(W-r*2.05,x));
+    y=-r*2.7-8;vy=150*sm;
+    g=H*1.15*diff.speed*sm;
+    vx=(W/2-x)*hrRand(0.04,0.22)+hrRand(-46,46);
+  }else{ /* 侧向飞入：横穿全屏的弧线，不回弹、穿出另一侧消失 */
+    x=plan.dir<0?-r*2.3:W+r*2.3;
+    y=anchor?Math.max(H*0.14,Math.min(H*0.64,anchor.y+hrRand(-24,24))):plan.y;
+    vx=plan.dir*W*hrRand(0.52,0.68)*sm;
+    vy=-hrRand(120,300)*(0.75+sm*0.3);
+    g=H*0.42*diff.speed*sm;
   }
+  if(plan.companion){ /* 同波次牛马贴着 HR 一起跳，逼玩家收刀等分离再切 */
+    var alive=entities.filter(function(e){return !e.isHR&&!e.isBag;}).length;
+    if(alive<diff.count+2){
+      var cx=plan.mode==="side"?W*hrRand(0.34,0.66):x+hrRand(-30,30);
+      spawnEntity(Math.max(W*0.14,Math.min(W*0.86,cx)));
+    }
+  }
+  entities.push({
+    x:x,y:y,vx:vx,vy:vy,g:g,r:r,rot:0,vr:0,
+    name:"HR",type:5,isHR:true,dead:false,born:gameT,
+    hrMode:plan.mode,dir:plan.dir,
+    driftAmp:plan.driftAmp,driftFreq:plan.driftFreq,driftPhase:plan.driftPhase
+  });
+  hrWarnT=0.75;
+  var ep=hrEntryPoint(plan);
+  hrBeams.push({x:ep.x,y:ep.y,mode:plan.mode,dir:plan.dir,t:0});
+  burst(ep.x,ep.y,["#fff8ec","#ff5040","#b3121c"],18,true);
 }
 
 /* ===== 金币袋（原版「终极金人」恢复版）：奖励果式连切 =====
-   巨型金色钱袋悬停约 3.8 秒窗口，窗口内连续切：每刀 +10×刀数，
+   巨型金色钱袋悬停约 3.8 秒窗口，窗口内连续切：每刀 +5×刀数，
    切满目标刀数切爆大额奖励；没切爆掉落消失，已得分保留不惩罚。
    金+绿只属于钱袋，与红色 HR、普通人形三者一眼可分。 */
 function burstCoins(x,y,n,power){
@@ -1104,7 +1221,7 @@ function spawnBag(){
   var r=entRadius()*1.18; /* 袋身约普通角色 1.5 倍宽，判定按袋身 */
   /* 选车道：避开 HR 预警车道与在场 HR，不重叠 */
   var avoid=[];
-  if(hrPending)avoid.push(hrPending.x);
+  hrPendings.forEach(function(p){if(p.mode!=="side")avoid.push(p.x);});
   entities.forEach(function(e){if(e.isHR)avoid.push(e.x);});
   var x=W/2,best=-1;
   for(var i=0;i<9;i++){
@@ -1128,7 +1245,7 @@ function hitBag(e){
   /* 每刀最小间隔：散弹多段/快速细分只计一刀，机枪也不能一秒切爆 */
   if(gameT-e.lastHitAt<0.11)return;
   e.lastHitAt=gameT;e.hits++;e.hitFlash=1;cuts++;
-  var gain=10*e.hits; /* 第 n 刀 +10n，连得越多分越高 */
+  var gain=5*e.hits; /* 第 n 刀 +5n（已收紧为原一半），连得越多分越高 */
   score+=gain;bagEarned+=gain;pile=Math.min(pile+1,60);
   addFloater(e.x+(Math.random()-0.5)*70,e.y-e.r*1.85,"连切 x"+e.hits+"  +"+gain,"#ffd94d",26);
   burstCoins(e.x,e.y-e.r*0.2,10+e.hits,360);
@@ -1136,7 +1253,7 @@ function hitBag(e){
   if(save.shake)shakeMag=Math.max(shakeMag,3.5);
   if(e.hits>=e.target){
     e.dead=true;bagBurstCount++;
-    var bonus=100+e.hits*10;
+    var bonus=50+e.hits*5; /* 切爆大奖同步下调约一半 */
     score+=bonus;bagEarned+=bonus;
     addFloater(W/2,Math.max(120,e.y-e.r*2.6),"生活费到账！+"+bonus,"#6fe3bb",36);
     burstCoins(e.x,e.y,64,640);burstCoins(e.x,e.y-e.r,36,520);
@@ -1167,10 +1284,10 @@ function cutEntity(e,angle){
   e.dead=true;cuts++;
   var w=weapon(),crit=(w.id==="axe");
   combo++;comboTimer=COMBO_WINDOW;maxCombo=Math.max(maxCombo,combo);
-  var base=crit?30:10,bonus=combo>=3?(combo-2)*5:0;
+  var base=crit?30:10,bonus=combo>=4?(combo-3)*3:0; /* 连刀收紧：4 连起才有加成，4/5/6 连 +3/+6/+9 */
   score+=base+bonus;comboBonusTotal+=bonus;pile=Math.min(pile+1,60);
   addFloater(e.x,e.y-e.r-16,(crit?"暴击 ":"")+"+"+base,crit?"#f76d9b":"#ffcf6b",crit?30:25);
-  if(combo>=3){
+  if(combo>=4){
     addFloater(e.x,e.y-e.r-48,combo+"连刀 +"+bonus,"#6fe3bb",22);
     if(combo%3===0)sfx.combo(combo);
   }
@@ -1682,52 +1799,90 @@ function drawTrail(now){
   }
 }
 
-/* HR 抛出预警：红色禁区车道 + 底部向上箭头 + 优化通知来了标记。
-   难度越高车道越宽、闪烁越快、标记越大；只给可读性，不降难度数值。 */
+/* HR 出场预警：按出场方式给方向提示——底部向上箭头、顶部红影+向下箭头
+   （时间最短）、侧面横向箭头；双出时两块警示牌错开并标注「双HR」。
+   只给可读性，预警时长已按难度收紧。 */
+function drawWarnChevron(x,y,angle,alpha){
+  ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+  ctx.globalAlpha=alpha;ctx.lineCap="square";ctx.lineJoin="miter";
+  ctx.strokeStyle="#fff3d6";ctx.lineWidth=12;
+  ctx.beginPath();ctx.moveTo(-22,11);ctx.lineTo(0,-11);ctx.lineTo(22,11);ctx.stroke();
+  ctx.strokeStyle="#d61f26";ctx.lineWidth=7;
+  ctx.beginPath();ctx.moveTo(-22,11);ctx.lineTo(0,-11);ctx.lineTo(22,11);ctx.stroke();
+  ctx.restore();ctx.globalAlpha=1;
+}
 function drawHRWarningLane(now){
-  if(!hrPending)return;
-  var urgency=1-hrPending.t/hrPending.dur;
-  var blink=0.5+0.5*Math.sin(now*(0.012+selDiff*0.003));
-  var laneW=74+selDiff*10+urgency*20;
-  ctx.fillStyle="rgba(214,31,38,"+(0.07+0.08*blink+0.05*urgency)+")";
-  ctx.fillRect(hrPending.x-laneW/2,H*0.30,laneW,H*0.70);
-  ctx.strokeStyle="rgba(255,64,48,"+(0.45+0.45*blink)+")";
-  ctx.lineWidth=4;ctx.setLineDash([14,12]);ctx.lineDashOffset=-now*0.07;
-  ctx.beginPath();
-  ctx.moveTo(hrPending.x-laneW/2,H*0.30);ctx.lineTo(hrPending.x-laneW/2,H-58);
-  ctx.moveTo(hrPending.x+laneW/2,H*0.30);ctx.lineTo(hrPending.x+laneW/2,H-58);
-  ctx.stroke();ctx.setLineDash([]);
+  hrPendings.forEach(function(p){
+    var urgency=Math.max(0,Math.min(1,1-p.t/p.dur));
+    var blink=0.5+0.5*Math.sin(now*(0.014+selDiff*0.003));
+    var laneW=(66+selDiff*9+urgency*18)*p.scale+22;
+    ctx.fillStyle="rgba(214,31,38,"+(0.07+0.08*blink+0.06*urgency)+")";
+    ctx.strokeStyle="rgba(255,64,48,"+(0.45+0.45*blink)+")";
+    ctx.lineWidth=4;ctx.setLineDash([14,12]);ctx.lineDashOffset=-now*0.07;
+    ctx.beginPath();
+    if(p.mode==="side"){
+      var x0=p.dir<0?0:W,x1=p.dir<0?W*0.74:W*0.26;
+      ctx.fillRect(Math.min(x0,x1),p.y-laneW/2,Math.abs(x1-x0),laneW);
+      ctx.moveTo(x0,p.y-laneW/2);ctx.lineTo(x1,p.y-laneW/2);
+      ctx.moveTo(x0,p.y+laneW/2);ctx.lineTo(x1,p.y+laneW/2);
+    }else if(p.mode==="top"){
+      ctx.fillRect(p.x-laneW/2,0,laneW,H*0.58);
+      ctx.moveTo(p.x-laneW/2,0);ctx.lineTo(p.x-laneW/2,H*0.58);
+      ctx.moveTo(p.x+laneW/2,0);ctx.lineTo(p.x+laneW/2,H*0.58);
+    }else{
+      ctx.fillRect(p.x-laneW/2,H*0.30,laneW,H*0.70);
+      ctx.moveTo(p.x-laneW/2,H*0.30);ctx.lineTo(p.x-laneW/2,H-58);
+      ctx.moveTo(p.x+laneW/2,H*0.30);ctx.lineTo(p.x+laneW/2,H-58);
+    }
+    ctx.stroke();ctx.setLineDash([]);
+    if(p.mode==="top"){ /* 顶部红影：落点阴影随预警涨大，像东西要砸下来 */
+      var sr=(34+urgency*46)*p.scale+16;
+      ctx.fillStyle="rgba(143,15,24,"+(0.28+0.30*urgency)+")";
+      ctx.beginPath();ctx.ellipse(p.x,58,sr,sr*0.34,0,0,6.29);ctx.fill();
+      ctx.fillStyle="rgba(255,64,48,"+(0.35+0.35*blink)+")";
+      ctx.beginPath();ctx.ellipse(p.x,58,sr*0.55,sr*0.19,0,0,6.29);ctx.fill();
+    }
+  });
 }
 function drawHRWarningSign(now){
-  if(!hrPending)return;
-  var scale=(1+selDiff*0.055)*(1+0.06*Math.sin(now*0.018));
-  /* 向上箭头组：在抛出点正上方持续上涌 */
-  var rise=(now*0.09)%26;
-  ctx.lineCap="square";ctx.lineJoin="miter";
-  for(var i=0;i<3;i++){
-    var ay=H-205-i*30-rise; /* 车道内、警示牌上方，不被底部提示遮挡 */
-    ctx.globalAlpha=0.95-i*0.24;
-    ctx.strokeStyle="#fff3d6";ctx.lineWidth=12;
-    ctx.beginPath();ctx.moveTo(hrPending.x-22,ay+11);ctx.lineTo(hrPending.x,ay-11);ctx.lineTo(hrPending.x+22,ay+11);ctx.stroke();
-    ctx.strokeStyle="#d61f26";ctx.lineWidth=7;
-    ctx.beginPath();ctx.moveTo(hrPending.x-22,ay+11);ctx.lineTo(hrPending.x,ay-11);ctx.lineTo(hrPending.x+22,ay+11);ctx.stroke();
-  }
-  ctx.globalAlpha=1;
-  /* 警示牌（靠近边缘时钳制位置，箭头仍指真实抛出点） */
-  var cx=Math.max(106,Math.min(W-106,hrPending.x));
-  var sy=H-148-Math.abs(Math.sin(now*0.012))*10;
-  ctx.save();ctx.translate(cx,sy);ctx.scale(scale,scale);
-  R(-100+4,-29+6,200,58,"rgba(0,0,0,.42)");
-  R(-100,-29,200,58,"#d61f26");R(-100,-29,200,7,"#ff8a7a");R(-100,22,200,7,"#8f0f18");
-  ctx.strokeStyle="#4a2c3a";ctx.lineWidth=4;ctx.strokeRect(-100,-29,200,58);
-  ctx.font="900 21px 'Noto Sans SC',sans-serif";
-  ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.fillStyle="rgba(0,0,0,.40)";ctx.fillText("! 优化通知来了 !",2,-8);
-  ctx.fillStyle="#ffffff";ctx.fillText("! 优化通知来了 !",0,-10);
-  ctx.font="900 16px 'Noto Sans SC',sans-serif";
-  ctx.fillStyle="rgba(0,0,0,.40)";ctx.fillText("误切扣 "+nextHrPenalty()+" 分！",1,16);
-  ctx.fillStyle="#ffe29a";ctx.fillText("误切扣 "+nextHrPenalty()+" 分！",0,14);
-  ctx.restore();
+  var isDouble=hrPendings.length>1;
+  hrPendings.forEach(function(p,idx){
+    var scale=(1+selDiff*0.04)*(1+0.06*Math.sin(now*0.018))*(isDouble?0.8:1);
+    var flow=(now*0.09)%26;
+    var cx,cy,label;
+    if(p.mode==="top"){
+      for(var i=0;i<3;i++)drawWarnChevron(p.x,86+i*30+flow,Math.PI,0.95-i*0.24);
+      cx=Math.max(106,Math.min(W-106,p.x));
+      cy=196+idx*64+Math.abs(Math.sin(now*0.012))*8;
+      label="! HR从天上掉 !";
+    }else if(p.mode==="side"){
+      for(var j=0;j<3;j++){
+        var ax=p.dir<0?52+j*34+flow:W-52-j*34-flow;
+        drawWarnChevron(ax,p.y,p.dir<0?Math.PI/2:-Math.PI/2,0.95-j*0.24);
+      }
+      cx=p.dir<0?118:W-118;
+      cy=Math.max(150,Math.min(H-150,p.y-92-idx*10));
+      label="! HR侧面偷袭 !";
+    }else{
+      for(var k=0;k<3;k++)drawWarnChevron(p.x,H-205-k*30-flow,0,0.95-k*0.24);
+      cx=Math.max(106,Math.min(W-106,p.x));
+      cy=H-148-idx*64-Math.abs(Math.sin(now*0.012))*10;
+      label="! 优化通知来了 !";
+    }
+    if(isDouble&&idx===0)label="! 双HR来了 !";
+    ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);
+    R(-100+4,-29+6,200,58,"rgba(0,0,0,.42)");
+    R(-100,-29,200,58,"#d61f26");R(-100,-29,200,7,"#ff8a7a");R(-100,22,200,7,"#8f0f18");
+    ctx.strokeStyle="#4a2c3a";ctx.lineWidth=4;ctx.strokeRect(-100,-29,200,58);
+    ctx.font="900 21px 'Noto Sans SC',sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillStyle="rgba(0,0,0,.40)";ctx.fillText(label,2,-8);
+    ctx.fillStyle="#ffffff";ctx.fillText(label,0,-10);
+    ctx.font="900 16px 'Noto Sans SC',sans-serif";
+    ctx.fillStyle="rgba(0,0,0,.40)";ctx.fillText("误切扣 "+nextHrPenalty()+" 分！",1,16);
+    ctx.fillStyle="#ffe29a";ctx.fillText("误切扣 "+nextHrPenalty()+" 分！",0,14);
+    ctx.restore();
+  });
 }
 
 /* ================= main loop ================= */
@@ -1761,9 +1916,18 @@ function loop(now){
     /* spawning */
     var diff=DIFFS[selDiff];
     spawnAcc-=dt;hrCooldown-=dt;
-    if(hrPending){
-      hrPending.t-=dt;
-      if(hrPending.t<=0){var hrX=hrPending.x;hrPending=null;spawnEntity(true,hrX);}
+    if(hrPendings.length){
+      hrPendings.forEach(function(p){
+        p.t-=dt;
+        if(p.anchor&&!p.anchor.dead&&entities.indexOf(p.anchor)>=0){
+          /* 预警跟着被贴住的牛马走：红影在哪，HR 就贴哪出 */
+          if(p.mode==="side")p.y=Math.max(H*0.14,Math.min(H*0.66,p.anchor.y));
+          else p.x=p.anchor.x;
+        }else if(p.anchor){p.anchor=null;if(p.mode!=="side")p.companion=true;}
+      });
+      var hrReady=hrPendings.filter(function(p){return p.t<=0;});
+      hrPendings=hrPendings.filter(function(p){return p.t>0;});
+      hrReady.forEach(function(p){spawnHR(p);});
     }
     /* 金币袋：每局 2-3 次，约每 20-30 秒一次（难度高略频繁） */
     bagCooldown-=dt;
@@ -1777,9 +1941,12 @@ function loop(now){
     var alive=entities.filter(function(e){return !e.isHR&&!e.isBag;}).length;
     if(spawnAcc<=0){
       spawnAcc=Math.max(0.32,0.85-diff.count*0.07);
-      if(alive<diff.count)spawnEntity(false);
+      if(alive<diff.count)spawnEntity();
       var hrAlive=entities.some(function(e){return e.isHR;});
-      if(!hrAlive&&!hrPending&&hrCooldown<=0&&Math.random()<0.30){scheduleHR();hrCooldown=4.5+Math.random()*3;}
+      if(!hrAlive&&!hrPendings.length&&hrCooldown<=0&&Math.random()<0.30){
+        var hrDouble=scheduleHR();
+        hrCooldown=(5.4-selDiff*0.38)+Math.random()*2.6+(hrDouble?1.1:0);
+      }
     }
     /* machine gun auto slash */
     if(weapon().id==="mg"&&pointerDown&&lastPtr&&now>=stunUntil){
@@ -1817,6 +1984,9 @@ function loop(now){
       e.vy+=e.g*dt;e.x+=e.vx*dt;e.y+=e.vy*dt;
       if(e.isHR){
         e.rot=Math.sin(gameT*2.4)*0.07; /* 纸片左右飘摆，不翻滚 */
+        /* 不规则横向漂移：轨迹带弧线左右晃，不再直上直下好预判 */
+        e.x+=Math.cos(gameT*e.driftFreq+e.driftPhase)*e.driftAmp*dt;
+        e.y+=Math.sin(gameT*e.driftFreq*0.9+e.driftPhase)*12*dt;
         if(state==="playing"){ /* 红白纸屑拖尾，普通角色没有 */
           e.trailAcc=(e.trailAcc||0)+dt;
           while(e.trailAcc>0.035){
@@ -1831,12 +2001,15 @@ function loop(now){
         }
       }else e.rot+=e.vr*dt;
       var margin=e.isHR?e.r*2.18:e.r*0.6;
-      if(e.x<margin){e.x=margin;e.vx=Math.abs(e.vx);}
-      if(e.x>W-margin){e.x=W-margin;e.vx=-Math.abs(e.vx);}
+      if(!(e.isHR&&e.hrMode==="side")){ /* 侧袭 HR 不回弹，横穿后从另一侧消失 */
+        if(e.x<margin){e.x=margin;e.vx=Math.abs(e.vx);}
+        if(e.x>W-margin){e.x=W-margin;e.vx=-Math.abs(e.vx);}
+      }
     });
-    /* 漏切判定：普通角色掉出底部 = 掉 1 条命（HR/金币袋漏掉不惩罚） */
+    /* 漏切判定：普通角色掉出底部 = 掉 1 条命 + 扣 50 分（HR/金币袋漏掉不惩罚） */
     var missed=[];
     entities=entities.filter(function(e){
+      if(e.isHR&&e.hrMode==="side"&&(e.x<-180||e.x>W+180))return false;
       if(e.y>H+120&&e.vy>0){if(!e.isHR&&!e.isBag)missed.push(e);return false;}
       return true;
     });
@@ -1854,15 +2027,32 @@ function loop(now){
     if(hrWarnT>0)hrWarnT=Math.max(0,hrWarnT-dt);
   }
   drawPile();
-  /* HR 入场红色光柱 */
+  /* HR 入场红色光柱（按出场方向：底部上涌 / 顶部下压 / 侧面横扫） */
   hrBeams.forEach(function(b){
-    var a=Math.max(0,1-b.t/0.8),bw2=54+40*(1-a);
-    var grd=ctx.createLinearGradient(0,H,0,H*0.25);
-    grd.addColorStop(0,"rgba(255,64,48,"+(0.42*a)+")");
-    grd.addColorStop(1,"rgba(255,197,61,0)");
-    ctx.fillStyle=grd;ctx.fillRect(b.x-bw2,H*0.25,bw2*2,H*0.75);
-    ctx.fillStyle="rgba(255,248,236,"+(0.5*a)+")";
-    ctx.fillRect(b.x-7,H*0.38,14,H*0.62);
+    var a=Math.max(0,1-b.t/0.8),bw2=54+40*(1-a),grd;
+    if(b.mode==="side"){
+      grd=ctx.createLinearGradient(b.dir<0?0:W,0,b.dir<0?W*0.62:W*0.38,0);
+      grd.addColorStop(0,"rgba(255,64,48,"+(0.42*a)+")");
+      grd.addColorStop(1,"rgba(255,197,61,0)");
+      ctx.fillStyle=grd;
+      ctx.fillRect(b.dir<0?0:W*0.38,b.y-bw2,W*0.62,bw2*2);
+      ctx.fillStyle="rgba(255,248,236,"+(0.5*a)+")";
+      ctx.fillRect(b.dir<0?0:W*0.5,b.y-7,W*0.5,14);
+    }else if(b.mode==="top"){
+      grd=ctx.createLinearGradient(0,0,0,H*0.62);
+      grd.addColorStop(0,"rgba(255,64,48,"+(0.42*a)+")");
+      grd.addColorStop(1,"rgba(255,197,61,0)");
+      ctx.fillStyle=grd;ctx.fillRect(b.x-bw2,0,bw2*2,H*0.62);
+      ctx.fillStyle="rgba(255,248,236,"+(0.5*a)+")";
+      ctx.fillRect(b.x-7,0,14,H*0.5);
+    }else{
+      grd=ctx.createLinearGradient(0,H,0,H*0.25);
+      grd.addColorStop(0,"rgba(255,64,48,"+(0.42*a)+")");
+      grd.addColorStop(1,"rgba(255,197,61,0)");
+      ctx.fillStyle=grd;ctx.fillRect(b.x-bw2,H*0.25,bw2*2,H*0.75);
+      ctx.fillStyle="rgba(255,248,236,"+(0.5*a)+")";
+      ctx.fillRect(b.x-7,H*0.38,14,H*0.62);
+    }
   });
   drawHRWarningLane(now);
   entities.forEach(function(e){drawEntity(e,now);});
@@ -1942,7 +2132,7 @@ function showScreen(name){
 }
 function clearField(){
   entities=[];halves=[];particles=[];floaters=[];slashes=[];trail=[];pile=0;shakeMag=0;
-  hrBeams=[];hrWarnT=0;hrPending=null;
+  hrBeams=[];hrWarnT=0;hrPendings=[];
   if(adTimer){clearInterval(adTimer);adTimer=null;}
   $("reviveModal").classList.remove("active");
   $("adModal").classList.remove("active");
@@ -2105,7 +2295,7 @@ function updateHUD(){
   $("scoreVal").classList.toggle("negative",score<0);
   var hnp=$("hrNextPenalty");
   hnp.innerHTML="下次误切HR <b>-"+nextHrPenalty()+"</b>";
-  hnp.classList.toggle("hot",nextHrPenalty()>=400);
+  hnp.classList.toggle("hot",nextHrPenalty()>=800);
   var t=Math.ceil(Math.max(timeLeft,0));
   $("timerVal").textContent=t;
   $("timerBox").classList.toggle("danger",t<=10&&state==="playing");
@@ -2117,7 +2307,7 @@ function updateHUD(){
 }
 function startGame(){
   audio();clearField();
-  score=0;cuts=0;combo=0;maxCombo=0;comboTimer=0;comboBonusTotal=0;hrHits=0;hrPenaltyTotal=0;
+  score=0;cuts=0;combo=0;maxCombo=0;comboTimer=0;comboBonusTotal=0;hrHits=0;hrPenaltyTotal=0;missCount=0;missPenaltyTotal=0;
   timeLeft=selDuration;spawnAcc=0.15;hrCooldown=3.5;gameT=0;hintShown=true;mgAcc=0;
   lives=3;revived=false;invincibleUntil=-1;
   bagCooldown=9;bagSpawned=0;bagBurstCount=0;bagEarned=0;
@@ -2157,7 +2347,7 @@ function endGame(){
   lastResult={score:score,earned:earned};
   sfx.end();vibrate([40,60,40]);
   /* celebratory paper burst, pile stays as backdrop */
-  entities=[];trail=[];hrPending=null;
+  entities=[];trail=[];hrPendings=[];
   burst(W/2,H*0.32,["#ffcf6b","#ff8fab","#6fe3bb","#fff6f0"],30,true);
   burst(W/2,H*0.32,["#ff8fab","#ffb3cd"],16,false,"heart");
   burst(W/2,H*0.32,["#ffcf6b","#a8e8ff"],16,false,"star");
@@ -2168,13 +2358,15 @@ function endGame(){
   $("statBagEarn").textContent="+"+bagEarned;
   $("statHrHits").textContent=hrHits;
   $("statHrPenalty").textContent="-"+hrPenaltyTotal;
+  $("statMiss").textContent=missCount;
+  $("statMissPenalty").textContent="-"+missPenaltyTotal;
   $("statEarn").textContent="+"+earned;
   $("statBalance").textContent=save.points;
   $("newRecord").style.display=isRecord?"block":"none";
   var verdict;
   if(bagBurstCount>=2)verdict="金币袋切爆 <b>"+bagBurstCount+" 次</b>，生活费管够，今天的烦恼先放一放～";
-  else if(score>=800)verdict="手速惊人，烦恼都被切成<b>小星星</b>啦！";
-  else if(score>=400)verdict="切得漂亮，心情是不是<b>亮堂</b>多啦？";
+  else if(score>=600)verdict="手速惊人，烦恼都被切成<b>小星星</b>啦！";
+  else if(score>=300)verdict="切得漂亮，心情是不是<b>亮堂</b>多啦？";
   else if(score>0)verdict="小小出气成功，<b>明天也要开开心心</b>～";
   else verdict="没关系，<b>再来一局</b>把烦恼切光光！";
   $("resultVerdict").innerHTML=verdict;
@@ -2195,7 +2387,7 @@ $("shareBtn").onclick=function(){
   audio();sfx.click();
   var text="【牛马切切切·像素版】我在"+DIFFS[selDiff].name+"难度切了 "+lastResult.score+
     " 分，切出 "+cuts+" 刀小星星，最高 "+maxCombo+" 连刀，切爆金币袋 "+bagBurstCount+" 次，生活费到账 "+bagEarned+
-    "！写下烦心代号，切成小星星出出气——但千万别切那张开门红优化通知单 HR。";
+    "！写下烦心代号，切成小星星出出气——但千万别切那张开门红优化通知单 HR，误切 200 分起翻倍扣，漏切还要 -50 分。";
   if(navigator.share){
     navigator.share({title:"牛马切切切·像素版",text:text}).catch(function(){});
   }else if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -2205,7 +2397,7 @@ $("shareBtn").onclick=function(){
 };
 
 
-/* ================= 三条命 + 广告续命 =================
+/* ================= 三条命 + 广告续命（看广告一次加三条命/满血，每局一次） =================
    广告位预留（可替换结构）：将来接真实广告 SDK（微信激励视频 /
    网页广告）只替换 showRewardedAd 这一处实现，在广告完整播放后
    调用 onReward 即可；当前是占位倒计时，不接任何广告网络。
@@ -2228,7 +2420,7 @@ function showRewardedAd(onReward){
     if(left<=0){
       clearInterval(adTimer);adTimer=null;
       count.textContent="✓";bar.style.width="100%";
-      btn.disabled=false;btn.textContent="领取续命（+1 命）";
+      btn.disabled=false;btn.textContent="领取续命（+3条命）";
       sfx.coin();vibrate(40);
     }
   },100);
@@ -2241,9 +2433,11 @@ function showRewardedAd(onReward){
 }
 function loseLife(e){
   if(state!=="playing"||lives<=0)return;
-  if(gameT<invincibleUntil)return; /* 续命后无敌期内漏切不掉命 */
+  if(gameT<invincibleUntil)return; /* 续命后无敌期内漏切不掉命也不扣分 */
   lives--;updateLives(true);
-  addFloater(Math.max(90,Math.min(W-90,e.x)),H-120,"漏切了！-1 命","#ff8fab",27);
+  missCount++;missPenaltyTotal+=MISS_PENALTY;score-=MISS_PENALTY; /* 漏切再扣 50 分，可扣成负数 */
+  combo=0;comboTimer=0; /* 漏切断连刀 */
+  addFloater(Math.max(110,Math.min(W-110,e.x)),H-120,"漏切了！-1 命 -"+MISS_PENALTY+" 分","#ff8fab",27);
   sfx.lifeLost();vibrate([60,40,60]);
   if(save.shake)shakeMag=Math.max(shakeMag,9);
   var fl=$("flash");fl.style.opacity="0.7";
@@ -2267,10 +2461,10 @@ $("reviveAdBtn").onclick=function(){
   $("reviveModal").classList.remove("active");
   state="ad";showScreen(null);
   showRewardedAd(function(){
-    revived=true;lives=1;updateLives(false);
-    entities=[];hrPending=null;hrBeams=[];trail=[]; /* 清屏现有角色 */
+    revived=true;lives=3;updateLives(false); /* 看广告一次加三条命，满血 */
+    entities=[];hrPendings=[];hrBeams=[];trail=[]; /* 清屏现有角色 */
     sfx.revive();vibrate([40,60,40]);
-    addFloater(W/2,H*0.34,"续命成功！再战！","#6fe3bb",32);
+    addFloater(W/2,H*0.34,"续命成功！+3条命满血再战！","#6fe3bb",32);
     /* 3 秒倒计时后继续本局（分数/剩余时间保留），续命后 3 秒无敌 */
     state="countdown";showScreen(null);updateHUD();
     var cd=$("countdown");cd.style.display="flex";
